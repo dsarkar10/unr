@@ -1,0 +1,44 @@
+{
+  "PATIENT_DISCHARGE_SUMMARY_DRAFT": {
+    "patient_demographics": "{'name': '<NAME>', 'age': '52', 'gender': 'Female'}",
+    "admission_discharge_dates": "{'Admission Date': '', 'Discharge Date': ''}",
+    "principal_and_secondary_diagnoses": "[{'Diagnosis Type': 'Primary Diagnosis', 'ICD-10 Code': '', 'Description': '<NAME> - History of multiple Myeloma'}]",
+    "hospital_course": "{'Initial Presentation Symptoms': '', 'History of Present Illness': '', 'Previous Exposures to Medication': '[FLAG: RECONCILIATION REQUIRED - NO REASON DOCUMENTED]', 'Past Medical History': '', 'Family History': ''}",
+    "procedures": "[{'Procedure Type': 'Radiography', 'Date of Procedure': '', 'ICD-10 Code': ''}]",
+    "discharge_medications_with_changes": "[]",
+    "allergies": "[{'Allergy Type': '<NAME>', 'Description': 'No listed allergies'}, {'Allergy Type': 'Insect Sting', 'Description': 'Rabid spider bite - History of multiple Myeloma'}]",
+    "follow_up_instructions": "[MISSING/ILLEGIBLE IN SOURCE - REQUIRES CLINICIAN REVIEW]",
+    "pending_results": "[{'Test Name': '<NAME>', 'Result Status': ''}, {'Test Name': '<NAME>', 'Result Status': ''}]",
+    "discharge_condition": "<NAME> - History of multiple Myeloma"
+  },
+  "CLINICAL_FLAGS_AND_ESCALATIONS": [
+    "WARNING: Extraction yielded very little text on pages [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71]. Document may be blurry, scanned poorly, or incomplete. Clinician must manually verify missing data.",
+    "Missing Data: 'follow_up_instructions' could not be found or was illegible in source notes."
+  ],
+  "AGENT_TRACE": [
+    {
+      "step": 1,
+      "reasoning": "Need to read the source document to extract clinical data.",
+      "action": "extract_text_from_pdf()",
+      "result_summary": "Extraction yielded very little text on pages [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66,..."
+    },
+    {
+      "step": 1,
+      "reasoning": "Document length is within safe processing limits.",
+      "action": "Full text processing",
+      "result_summary": "Processing 1198 characters."
+    },
+    {
+      "step": 2,
+      "reasoning": "Extract structured data. STRICT RULE: Do not guess. Use 'NOT_FOUND' if missing.",
+      "action": "Local LLM Call (Extraction)",
+      "result_summary": "Processing..."
+    },
+    {
+      "step": 3,
+      "reasoning": "Validate LLM output. Enforce 'no fabrication' by checking for NOT_FOUND/ILLEGIBLE tags.",
+      "action": "Rule-based validation",
+      "result_summary": "Validating fields..."
+    }
+  ]
+}
